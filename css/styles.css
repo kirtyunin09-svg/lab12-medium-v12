@@ -1,0 +1,134 @@
+/* --- Базовые настройки --- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px;
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    background-color: #eef5ee;
+    color: #24352a;
+}
+
+.container {
+    max-width: 560px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 24px;
+    border: 1px solid #cfdccf;
+    border-radius: 6px;
+}
+
+.container__title {
+    margin-top: 0;
+    font-size: 22px;
+    text-align: center;
+}
+
+/* --- Поля формы --- */
+.form-field {
+    margin-bottom: 16px;
+    position: relative;
+}
+
+.form-field__label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-field__input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #b9c9b9;
+    font-size: 15px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-field__input:focus {
+    outline: none;
+    border-color: #2e8b57;
+    box-shadow: 0 0 0 3px rgba(46, 139, 87, 0.2);
+}
+
+/* --- Валидные и невалидные поля --- */
+.form-field__input:valid:not(:placeholder-shown) {
+    border-color: #27ae60;
+}
+
+.form-field--invalid .form-field__input {
+    border-color: #e74c3c;
+    background-color: #fdf3f2;
+}
+
+.form-field__error {
+    display: block;
+    min-height: 18px;
+    margin-top: 4px;
+    font-size: 13px;
+    color: #e74c3c;
+}
+
+.form-field__counter {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    color: #7f8c8d;
+    text-align: right;
+}
+
+/* --- Кнопки --- */
+.form-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.btn {
+    padding: 10px 18px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-size: 15px;
+    border-radius: 4px;
+}
+
+.btn--primary {
+    background-color: #2e8b57;
+    color: #ffffff;
+    border-color: #246b43;
+}
+
+.btn--primary:hover {
+    background-color: #246b43;
+}
+
+.btn--primary:disabled {
+    background-color: #95a5a6;
+    border-color: #7f8c8d;
+    cursor: not-allowed;
+}
+
+.btn--secondary {
+    background-color: #ffffff;
+    color: #24352a;
+    border-color: #b9c9b9;
+}
+
+/* --- Статус формы --- */
+.form-status {
+    margin-top: 16px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.form-status--success {
+    color: #27ae60;
+}
+
+.form-status--error {
+    color: #e74c3c;
+}
