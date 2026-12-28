@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настройка зоны земледелия | Валидация форм</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <main class="container">
+        <h1 class="container__title">Настройка зоны земледелия</h1>
+
+        <form class="form" id="zone-form" novalidate>
+            <div class="form-field">
+                <label class="form-field__label" for="zoneName">Имя зоны</label>
+                <input class="form-field__input" type="text" id="zoneName"
+                    name="zoneName" required minlength="3" maxlength="40"
+                    placeholder="Например, Северное поле">
+                <span class="form-field__counter" id="zoneName-counter">0 / 40</span>
+                <span class="form-field__error" id="zoneName-error"></span>
+            </div>
+
+            <div class="form-field">
+                <label class="form-field__label" for="area">Площадь, га</label>
+                <input class="form-field__input" type="number" id="area"
+                    name="area" required min="0.1" max="10000" step="0.1"
+                    placeholder="От 0.1 до 10000">
+                <span class="form-field__error" id="area-error"></span>
+            </div>
+
+            <div class="form-field">
+                <label class="form-field__label" for="cropType">Тип культуры</label>
+                <select class="form-field__input" id="cropType" name="cropType" required>
+                    <option value="">- выберите -</option>
+                    <option value="wheat">Пшеница</option>
+                    <option value="corn">Кукуруза</option>
+                    <option value="sunflower">Подсолнечник</option>
+                    <option value="potato">Картофель</option>
+                    <option value="vegetables">Овощи</option>
+                </select>
+                <span class="form-field__error" id="cropType-error"></span>
+            </div>
+
+            <div class="form-field">
+                <label class="form-field__label" for="irrigation">Тип полива</label>
+                <select class="form-field__input" id="irrigation" name="irrigation" required>
+                    <option value="">- выберите -</option>
+                    <option value="drip">Капельный</option>
+                    <option value="sprinkler">Дождевальный</option>
+                    <option value="furrow">Поверхностный (по бороздам)</option>
+                    <option value="none">Без полива</option>
+                </select>
+                <span class="form-field__error" id="irrigation-error"></span>
+            </div>
+
+            <div class="form-field">
+                <label class="form-field__label" for="irrigationRate">Норма полива, л/м² в сутки</label>
+                <input class="form-field__input" type="number" id="irrigationRate"
+                    name="irrigationRate" required min="0" max="50" step="0.5"
+                    placeholder="От 0 до 50">
+                <span class="form-field__error" id="irrigationRate-error"></span>
+            </div>
+
+            <div class="form-field">
+                <label class="form-field__label" for="email">Email агронома</label>
+                <input class="form-field__input" type="email" id="email"
+                    name="email" required placeholder="agronom@example.ru">
+                <span class="form-field__error" id="email-error"></span>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn btn--primary" type="submit">Сохранить зону</button>
+                <button class="btn btn--secondary" type="reset">Сбросить</button>
+            </div>
+
+            <p class="form-status" id="form-status" role="status"></p>
+        </form>
+    </main>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
